@@ -1,0 +1,11 @@
+create database ed;
+use ed;
+create table Department(Dept_ID int primary key, Department_Name varchar(20));
+create table employee1(Emp_id int primary key, Name varchar(20), Dept_ID int, Salary int, foreign key(Dept_ID) references department(Dept_ID));
+insert into Department(Dept_ID, Department_Name) values (1,'HR'),(2,'IT'),(3,'Finance');
+insert into employee1(Emp_ID, Name, Dept_ID, Salary) values (101,'Arjun',1,50000),(102,'Anu',2,65000),(103,'Rahul',1,55000),(104,'Neha',3,70000),(105,'Akhil',2,60000);
+select e.Name, d.Department_Name from Department d inner join employee1 e on d.Dept_ID=e.Dept_ID;
+select Name,Salary from employee1 where Salary> (select avg(Salary) from employee1);
+select d.Department_Name,max(e.Salary) as highest_paid from Department d inner join employee1 e on d.Dept_ID=e.Dept_ID group by d.Department_Name;
+select d.Department_Name,count(e.Emp_id) as total_employees from Department d inner join employee1 e on d.Dept_ID=e.Dept_ID group by d.Department_Name;
+select d.Department_Name,count(e.Emp_id) as total_employees from Department d inner join employee1 e on d.Dept_ID=e.Dept_ID group by d.Department_Name having count(e.Emp_id)>1;

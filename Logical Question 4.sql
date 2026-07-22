@@ -1,0 +1,12 @@
+create database BI;
+use BI;
+create table Books(Book_ID int primary key, Title varchar(20), Price int);
+create table Issued_Books(Issue_ID int primary key, Book_ID int, Student_Name varchar(20), foreign key(Book_ID) references Books(Book_ID));
+insert into Books(Book_ID, Title, Price) values (101,'Python',450),(102,'DBMS',550),(103,'Django',600),(104,'Java',500);
+insert into Issued_Books(Issue_ID, Book_ID, Student_Name) values (1,101,'Arjun'),(2,102,'Rahul'),(3,101,'Amal');
+insert into Issued_Books(Issue_ID, Book_ID, Student_Name) values (4,103,'Meera');
+select count(i.Book_ID), b.Title from Issued_Books i inner join Books b on i.Book_ID=b.Book_ID group by b.Title having count(i.Book_ID)>1;
+select b.Title,i.Issue_ID from Issued_Books i right join Books b on i.Book_ID=b.Book_ID where i.Issue_ID is NULL;
+select count(i.Book_ID), b.Title from Issued_Books i inner join Books b on i.Book_ID=b.Book_ID group by b.Title having count(i.Book_ID)>1;
+select b.Title,count(i.Book_ID) from Issued_Books i inner join Books b on i.Book_ID=b.Book_ID group by i.Book_ID;
+select i.Student_Name,b.Price from Issued_Books i inner join Books b on i.Book_ID=b.Book_ID where b.price>500;

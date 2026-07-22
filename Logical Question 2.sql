@@ -1,0 +1,11 @@
+create database co;
+use co;
+create table Customer(Customer_ID int primary key, Name varchar(20), City varchar(20));
+create table Orders(Order_ID int primary key, Customer_ID int, Amount int, foreign key(Customer_ID) references Customer(Customer_ID));
+insert into Customer(Customer_ID, Name, City) values (1,'Amal','Kochi'),(2,'Meera','Calicut'),(3,'Rahul','Kochi'),(4,'Athira','Trivandrum');
+insert into Orders(Order_ID, Customer_ID, Amount) values (101,1,5000),(102,2,8000),(103,1,7000),(104,3,4000),(105,4,10000);
+select c.Name,count(o.Customer_id) from Orders o inner join Customer c on o.Customer_ID=c.Customer_ID group by o.Order_ID having count(o.Customer_ID)>1;
+select c.Name,max(o.Amount) from Orders o inner join Customer c on o.Customer_ID=c.Customer_ID group by c.Customer_ID;
+select c.Name,sum(o.Amount) from Orders o inner join Customer c on o.Customer_ID=c.Customer_ID group by c.Customer_ID;
+select c.Name,o.Order_ID from Orders o right join Customer c on o.Customer_ID=c.Customer_ID where o.Order_ID is NULL;
+select c.Name,c.City from Orders o inner join Customer c on o.Customer_ID=c.Customer_ID where City='Kochi' and Amount>5000;
